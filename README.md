@@ -16,7 +16,7 @@ Construido en **Rust** con [`egui`](https://github.com/emilk/egui), usa su propi
 - 🔍 **Zoom de texto** ajustable (`Ctrl` `+` / `-`, restablecer con `Ctrl+0`).
 - 🔄 **Recarga en vivo** (live reload): el documento se actualiza automáticamente cuando el archivo cambia en disco. Recarga manual con `F5`.
 - 💾 **Preferencias persistentes**: el tema y el zoom se recuerdan entre sesiones (no se guarda ninguna ruta ni contenido de archivos).
-- 🔒 **Privacidad por diseño**: sin conexiones de red (no carga imágenes remotas), sin telemetría y sin escritura de datos sensibles en disco.
+- 🔒 **Privacidad por diseño**: sin conexiones de red (no carga imágenes remotas) y sin telemetría. **Política de imágenes**: solo se muestran imágenes con ruta relativa al documento (p. ej. `./img/foto.png`); las rutas absolutas, UNC, `file:`, `http(s):`, `data:` y rutas con `..` se bloquean y se muestran como `[imagen bloqueada]`.
 
 ## Atajos de teclado
 

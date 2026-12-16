@@ -20,6 +20,11 @@ egui = "0.36"
 # realizar peticiones de red al renderizar Markdown no confiable (evita
 # fugas de IP y tracking pixels vía imágenes remotas). Sin "http", el
 # EhttpLoader ni siquiera se compila ni se instala.
+#
+# NOTA de alcance de seguridad (política M2 aplicada): solo se muestran
+# imágenes con ruta RELATIVA al documento; el resto se bloquea en tiempo de
+# carga (src/sanitize.rs). Este cargador local es el que las sirve; sin
+# "http", el EhttpLoader ni siquiera se compila ni se instala.
 egui_extras = { version = "0.36", default-features = false, features = [
     "file",
     "image",

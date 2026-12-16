@@ -8,6 +8,11 @@ use egui_commonmark::CommonMarkViewer;
 /// Un ancho acotado mejora la legibilidad en textos largos.
 const READING_WIDTH: f32 = 720.0;
 
+/// Ancho máximo al que se decodifica una imagen referenciada por el Markdown.
+/// Limita el consumo de memoria ante imágenes locales gigantes (bombas de
+/// descompresión) sin impedir el uso razonable de capturas de pantalla.
+const MAX_IMAGE_WIDTH: usize = 3840; // 4K
+
 /// Dibuja el panel central con el contenido del documento.
 pub fn show(app: &mut MdReaderApp, ui: &mut egui::Ui) {
     egui::CentralPanel::default().show(ui, |ui| {
@@ -36,6 +41,7 @@ pub fn show(app: &mut MdReaderApp, ui: &mut egui::Ui) {
                             // enable_scroll_to_heading permite que el TOC haga
                             // scroll a los encabezados (que llevan `{#slug}`).
                             CommonMarkViewer::new()
+                                .max_image_width(Some(MAX_IMAGE_WIDTH))
                                 .enable_scroll_to_heading(true)
                                 .show(ui, &mut app.cache, &app.rendered_content);
                         });

@@ -146,9 +146,13 @@ impl MdReaderApp {
 
         match std::fs::read_to_string(&path) {
             Ok(text) => {
-                // Procesa el TOC: extrae los encabezados e inyecta los `{#slug}`
-                // para poder navegar hasta ellos desde el panel lateral.
-                let toc = crate::toc::process(&text);
+                // Política de imágenes (M2): bloquea toda imagen cuyo destino
+                // no sea relativo al documento (rutas absolutas, UNC,
+                // file://, http(s)://, data:, traversal …). Sobre el texto ya
+                // saneado se procesa el TOC, para que código y encabezados
+                // coincidan en lo que se renderiza.
+                let sanitized = crate::sanitize::block_non_relative_images(&text);
+                let toc = crate::toc::process(&sanitized);
                 self.content = text;
                 self.rendered_content = toc.rendered_markdown;
                 self.headings = toc.headings;
