@@ -307,9 +307,13 @@ impl eframe::App for MdReaderApp {
         // Área principal de lectura.
         ui::viewer::show(self, ui);
 
-        // Repintado periódico para que el live reload responda con fluidez
-        // aunque no haya interacción del usuario.
-        ctx.request_repaint_after(std::time::Duration::from_millis(300));
+        // Repintado periódico SOLO mientras hay un watcher vivo: con el
+        // documento estático el repintado ocurre solo ante entrada del
+        // usuario (egui repinta ante eventos), evitando re-parsear el
+        // Markdown entero varias veces por segundo sin motivo.
+        if self.watcher.is_some() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
+        }
     }
 
     /// Guarda las preferencias de UI (tema y zoom) al cerrar la aplicación
